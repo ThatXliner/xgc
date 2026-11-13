@@ -94,7 +94,7 @@ vhs docs/demo.tape
 
 ### Scene art
 
-ASCII art title cards live in `art/`. The `scripts/show-art.sh` helper clears the screen and cats the file. Portrait scenes use `scene*.txt`; landscape chapters use `long-*.txt`.
+ASCII art title cards live in `art/`. The `scripts/show-art.sh` helper clears the screen and cats the file. Scenes use `scene*.txt`.
 
 ## Input Validation & URL Safety
 
