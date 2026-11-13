@@ -164,7 +164,7 @@ This prevents injection of query parameters, path traversal, or other malicious 
 When adding a new helper or CLI command:
 
 1. **File paths** → Use `validate_safe_output_dir` / `validate_safe_dir_path`
-2. **Enum flags** → Constrain via clap `value_parser` or `validate_msg_format`
+2. **Enum flags** → Constrain via clap `value_parser`
 3. **URL path segments** → Use `encode_path_segment()`
 4. **Query parameters** → Use reqwest `.query()` builder
 5. **Resource names** (project IDs, space names, topic names) → Use `validate_resource_name()`
