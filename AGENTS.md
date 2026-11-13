@@ -122,7 +122,7 @@ if let Some(output_dir) = matches.get_one::<String>("output-dir") {
 }
 ```
 
-### URL Encoding (`crates/google-workspace-cli/src/helpers/mod.rs`)
+### URL Encoding (`crates/google-workspace/src/validate.rs`)
 
 User-supplied values embedded in URL **path segments** must be percent-encoded. Use the shared helper:
 
@@ -130,7 +130,7 @@ User-supplied values embedded in URL **path segments** must be percent-encoded. 
 // CORRECT — encodes slashes, spaces, and special characters
 let url = format!(
     "https://www.googleapis.com/drive/v3/files/{}",
-    crate::helpers::encode_path_segment(file_id),
+    crate::validate::encode_path_segment(file_id),
 );
 
 // WRONG — raw user input in URL path
@@ -147,7 +147,7 @@ client.get(url).query(&[("q", user_query)]).send().await?;
 let url = format!("{}?q={}", base_url, user_query);
 ```
 
-### Resource Name Validation (`crates/google-workspace-cli/src/helpers/mod.rs`)
+### Resource Name Validation (`crates/google-workspace/src/validate.rs`)
 
 When a user-supplied string is used as a GCP resource identifier (project ID, topic name, space name, etc.) that gets embedded in a URL path, validate it first:
 
